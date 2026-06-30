@@ -55,6 +55,18 @@ def main():
         cameraThresholds=cameraThresholds
     )
 
+    # ================= TẦNG LƯU TRỮ LỊCH SỬ =================
+    # Gọi hàm lưu trữ lại toàn bộ telemetry phục vụ refresh max theo tháng 
+    config_loader.logTrafficMetrics(
+        cameraId=cameraId,
+        preciseOccupancy=preciseOccupancyRatio,
+        rawOccupancy=rawOccupancyRatio,
+        meu=meu,
+        hci=hci,
+        twf=trafficWeightFactor
+    )
+    # ======================================================================
+
     # 5. Xuất báo cáo số liệu thu thập được từ camera ra console
     print("\n" + "="*50)
     print("      HỆ THỐNG ITS - BÁO CÁO MẬT ĐỘ GIAO THÔNG CẢI TIẾN")
