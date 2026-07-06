@@ -61,7 +61,7 @@ The core engine deploys a dual-tier cascade validation process to determine traf
 | Algorithmic Stage | Formula / Logical Implementation | Engineering Significance |
 | --- | --- | --- |
 | **1. Spatial Accumulation** | $Heatmap_{(x,y)} = \sum_{t=1}^{T} Bbox_{(x,y,t)}$ | Continuously registers pixels occupied by vehicles to isolate active driving lanes over time. |
-| **2. Road Mask Extraction** | $Mask_{(x,y)} = \begin{cases} 1 & \text{if } Heatmap_{(x,y)} \ge \text{threshold} \\ 0 & \text{otherwise} \end{cases}$ | Generates a binary mask of actual road surfaces, eliminating false positives on sidewalks or parking lots. |
+| **2. Road Mask Extraction** | $Mask_{(x,y)} = \begin{cases} 1 & \text{if } Heatmap_{(x,y)} \ge \text{threshold} \cr 0 & \text{otherwise} \end{cases}$ | Generates a binary mask of actual road surfaces, eliminating false positives on sidewalks or parking lots. |
 | **3. Precise Occupancy** | $OR_{precise} = \frac{\sum (CurrentVehicleMask \cap Mask_{road})}{\sum Mask_{road}} \times 100\%$ | **Tier 1 (Gatekeeper Control):** Measures exact road coverage. If $OR_{precise} < 85\%$, traffic flows freely; routing penalties are skipped ($TWF = 1.0$). |
 | **4. Volumetric Payload** | $MEU = \sum_{i=1}^{N} Coefficient_{(Class\_ID_i)}$ | Converts diverse vehicle classes into a standardized unit based on actual road space displacement. |
 | **5. Hybrid Congestion** | $HCI = w_1 \cdot \left(\frac{MEU}{MEU_{max}}\right) + w_2 \cdot \left(\frac{OR_{raw}}{OR_{max}}\right)$ | **Tier 2 (Triggered at $\ge 85\%$):** Evaluates overlapping bounding boxes ($OR_{raw}$) alongside MEU to gauge precise bumper-to-bumper density. |
